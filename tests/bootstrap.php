@@ -8,7 +8,7 @@
 require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 
 define( 'ABSPATH', __DIR__ . '/' );
-define( 'HPLC_VERSION', '1.0.0' );
+define( 'HPLC_VERSION', '1.1.0' );
 define( 'HPLC_FILE', dirname( __DIR__ ) . '/hupuna-live-chat.php' );
 define( 'HPLC_DIR', dirname( __DIR__ ) . '/' );
 define( 'HPLC_URL', 'https://wp.example.com/wp-content/plugins/hupuna-live-chat/' );
@@ -37,10 +37,19 @@ if ( ! class_exists( 'WP_Error' ) ) {
 		public function __construct( $code = '', $message = '' ) {
 			$this->message = $message;
 		}
+
+		/**
+		 * Message.
+		 *
+		 * @return string
+		 */
+		public function get_error_message() {
+			return $this->message;
+		}
 	}
 }
 
-foreach ( array( 'options', 'crypto', 'api-client', 'connection', 'content', 'display-rules', 'context', 'embed', 'compat', 'heartbeat', 'shortcode', 'site-health', 'privacy', 'admin', 'plugin' ) as $hplc_file ) {
+foreach ( array( 'options', 'crypto', 'api-client', 'connection', 'content', 'display-rules', 'context', 'embed', 'compat', 'cache', 'heartbeat', 'shortcode', 'site-health', 'privacy', 'admin', 'plugin' ) as $hplc_file ) {
 	require_once HPLC_DIR . 'includes/class-' . $hplc_file . '.php';
 }
 

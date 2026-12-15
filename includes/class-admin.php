@@ -36,7 +36,7 @@ class Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'notices' ) );
-		foreach ( array( 'connect', 'connect_manual', 'disconnect', 'check', 'save', 'save_content', 'dismiss_notice' ) as $action ) {
+		foreach ( array( 'connect', 'connect_manual', 'disconnect', 'check', 'save', 'save_content', 'dismiss_notice', 'check_home', 'purge_cache' ) as $action ) {
 			add_action( 'admin_post_hplc_' . $action, array( __CLASS__, 'handle_' . $action ) );
 		}
 		add_filter( 'plugin_action_links_' . plugin_basename( HPLC_FILE ), array( __CLASS__, 'action_links' ) );
@@ -225,6 +225,7 @@ class Admin {
 	public static function handle_connect() {
 		self::guard( 'hplc_connect' );
 		$r = Connection::connect_with_code( self::post( 'api_base' ), self::post( 'code' ) );
+		self::after_change( $r['ok'] );
 		self::finish( $r, 'connect' );
 	}
 
@@ -236,6 +237,7 @@ class Admin {
 	public static function handle_connect_manual() {
 		self::guard( 'hplc_connect_manual' );
 		$r = Connection::connect_manually( self::post( 'api_base' ), self::post( 'site_key' ) );
+		self::after_change( $r['ok'] );
 		self::finish( $r, 'connect' );
 	}
 
@@ -246,7 +248,9 @@ class Admin {
 	 */
 	public static function handle_disconnect() {
 		self::guard( 'hplc_disconnect' );
-		self::finish( Connection::disconnect(), 'connect' );
+		$r = Connection::disconnect();
+		self::after_change( true );
+		self::finish( $r, 'connect' );
 	}
 
 	/**
@@ -271,6 +275,7 @@ class Admin {
 		// Nonce verified in guard(); values are sanitized by Options::sanitize().
 		$raw = isset( $_POST['hplc'] ) && is_array( $_POST['hplc'] ) ? wp_unslash( $_POST['hplc'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.NonceVerification.Missing
 		Options::update( self::pick( $raw, $fields ) );
+		self::after_change( true );
 		self::finish(
 			array(
 				'ok'      => true,
@@ -321,6 +326,7 @@ class Admin {
 			$notes[] = sprintf( __( 'The knowledge is limited to %d characters in total (or 5 files): the part over the limit was not kept.', 'hupuna-live-chat' ), Content::KNOWLEDGE_MAX );
 		}
 		$r = Content::sync();
+		self::after_change( true );
 		self::finish(
 			array(
 				'ok'      => $r['ok'] && ! $notes,
@@ -329,6 +335,176 @@ class Admin {
 			'content'
 		);
 	}
+
+	/**
+	 * Load the live home page and report whether it carries the chat.
+	 *
+	 * @return void
+	 */
+	public static function handle_check_home() {
+		self::guard( 'hplc_check_home' );
+		$r = Cache::check_home();
+		self::finish(
+			array(
+				'ok'      => 'ok' === $r['status'],
+				'message' => self::home_check_message( $r, Options::get() ),
+			),
+			'connect'
+		);
+	}
+
+	/**
+	 * Clear the page caches, then check the home page again.
+	 *
+	 * @return void
+	 */
+	public static function handle_purge_cache() {
+		self::guard( 'hplc_purge_cache' );
+		$done = Cache::purge_all();
+		$r    = Cache::check_home();
+		$head = $done
+			/* translators: %s: names of the cache plugins, e.g. "LiteSpeed Cache, Cloudflare". */
+			? sprintf( __( 'Cleared: %s.', 'hupuna-live-chat' ), implode( ', ', $done ) )
+			: __( 'No cache plugin was found on this website.', 'hupuna-live-chat' );
+		self::finish(
+			array(
+				'ok'      => 'ok' === $r['status'],
+				'message' => $head . ' ' . self::home_check_message( $r, Options::get() ),
+			),
+			'connect'
+		);
+	}
+
+	/**
+	 * Words for a home page check: what happened, what to do, and another way.
+	 *
+	 * @param array<string,mixed> $r Result of Cache::check_home().
+	 * @param array<string,mixed> $s Settings.
+	 * @return string
+	 */
+	public static function home_check_message( array $r, array $s ) {
+		$status = isset( $r['status'] ) ? (string) $r['status'] : '';
+		if ( 'ok' === $status ) {
+			return __( 'The home page carries the chat: visitors see the chat button.', 'hupuna-live-chat' );
+		}
+		if ( 'failed' === $status ) {
+			/* translators: %s: technical error, e.g. "cURL error 28: timed out". */
+			return sprintf( __( 'The server could not load its own home page (%s). Open the home page in a private window to look yourself; some hosts block a website from loading itself.', 'hupuna-live-chat' ), isset( $r['error'] ) ? (string) $r['error'] : '' );
+		}
+		if ( 'stale_cache' === $status ) {
+			$via = isset( $r['cache'] ) && '' !== (string) $r['cache'] ? ' (' . (string) $r['cache'] . ')' : '';
+			/* translators: %s: cache details in brackets, may be empty. */
+			return sprintf( __( 'Visitors get an old saved copy of the home page%s, made before the chat was added. Click "Clear caches and check again". If the website is behind Cloudflare and the chat is still missing, purge the cache in Cloudflare (Caching, Configuration, Purge Everything), or wait until the saved copy expires.', 'hupuna-live-chat' ), $via );
+		}
+		$why = self::front_block_reason( $s );
+		if ( '' !== $why ) {
+			return $why;
+		}
+		return __( 'The plugin is on, but the home page has no chat tag. The theme may not call wp_footer(), or an optimisation plugin removes the script. Switch optimisation plugins off for a moment and check again, or contact Hupuna support.', 'hupuna-live-chat' );
+	}
+
+	/**
+	 * Rules in force, in words, for the "Chat on the website" card. Each row: state ok | warn | off.
+	 *
+	 * @param array<string,mixed>  $s     Settings.
+	 * @param array<string,string> $types Page type labels.
+	 * @return array<int,array{state:string,label:string,value:string}>
+	 */
+	public static function visibility_rows( array $s, array $types ) {
+		$connected = ! empty( $s['site_key'] ) && ! empty( $s['api_base'] );
+		$rows      = array(
+			array(
+				'state' => $connected ? 'ok' : 'off',
+				'label' => __( 'Hupuna Care', 'hupuna-live-chat' ),
+				'value' => $connected ? __( 'Connected', 'hupuna-live-chat' ) : __( 'Not connected: the chat is not shown until you connect.', 'hupuna-live-chat' ),
+			),
+			array(
+				'state' => ! empty( $s['enabled'] ) ? 'ok' : 'off',
+				'label' => __( 'Chat', 'hupuna-live-chat' ),
+				'value' => ! empty( $s['enabled'] ) ? __( 'On', 'hupuna-live-chat' ) : __( 'Turned off on the Display tab.', 'hupuna-live-chat' ),
+			),
+		);
+		$hidden    = array();
+		foreach ( (array) $s['hide_on'] as $type ) {
+			if ( isset( $types[ $type ] ) ) {
+				$hidden[] = $types[ $type ];
+			}
+		}
+		$lines = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) $s['exclude_urls'] ) ) );
+		if ( $lines ) {
+			/* translators: %d: number of addresses. */
+			$hidden[] = sprintf( __( 'hidden addresses: %d', 'hupuna-live-chat' ), count( $lines ) );
+		}
+		$rows[]  = array(
+			'state' => $hidden ? 'warn' : 'ok',
+			'label' => __( 'Pages', 'hupuna-live-chat' ),
+			/* translators: %s: list of hidden page types and addresses. */
+			'value' => $hidden ? sprintf( __( 'Every page except: %s', 'hupuna-live-chat' ), implode( ', ', $hidden ) ) : __( 'Every page', 'hupuna-live-chat' ),
+		);
+		$devices = array(
+			'all'     => __( 'Computers and phones', 'hupuna-live-chat' ),
+			'desktop' => __( 'Computers only', 'hupuna-live-chat' ),
+			'mobile'  => __( 'Phones only', 'hupuna-live-chat' ),
+		);
+		$device  = isset( $devices[ $s['device'] ] ) ? (string) $s['device'] : 'all';
+		$rows[]  = array(
+			'state' => 'all' === $device ? 'ok' : 'warn',
+			'label' => __( 'Devices', 'hupuna-live-chat' ),
+			'value' => $devices[ $device ],
+		);
+		$rows[]  = array(
+			'state' => ! empty( $s['hide_for_admins'] ) ? 'warn' : 'ok',
+			'label' => __( 'Administrators', 'hupuna-live-chat' ),
+			'value' => ! empty( $s['hide_for_admins'] ) ? __( 'Hidden while you are logged in, so you will not see it yourself. Open the website in a private window to see it as a visitor.', 'hupuna-live-chat' ) : __( 'Shown to you too while logged in', 'hupuna-live-chat' ),
+		);
+		$delay   = (int) $s['delay'];
+		$rows[]  = array(
+			'state' => ! empty( $s['hide_launcher'] ) ? 'warn' : 'ok',
+			'label' => __( 'Chat button', 'hupuna-live-chat' ),
+			'value' => ! empty( $s['hide_launcher'] )
+				? __( 'Round button hidden: visitors open the chat from your own button or link.', 'hupuna-live-chat' )
+				: ( $delay > 0
+					/* translators: %d: seconds. */
+					? sprintf( __( 'Shown %d s after the page opens', 'hupuna-live-chat' ), $delay )
+					: __( 'Shown as soon as the page opens', 'hupuna-live-chat' ) ),
+		);
+		return $rows;
+	}
+
+	/**
+	 * Why the plugin does not print the chat on the home page for a visitor ("" = it should print it).
+	 *
+	 * @param array<string,mixed> $s Settings.
+	 * @return string
+	 */
+	public static function front_block_reason( array $s ) {
+		if ( empty( $s['site_key'] ) || empty( $s['api_base'] ) ) {
+			return __( 'The website is not connected to Hupuna Care yet: connect it with a connect code on the Connection tab.', 'hupuna-live-chat' );
+		}
+		if ( empty( $s['enabled'] ) ) {
+			return __( 'The chat is turned off: switch on "Show the chat bubble on the website" on the Display tab.', 'hupuna-live-chat' );
+		}
+		if ( in_array( 'front', (array) $s['hide_on'], true ) ) {
+			return __( 'The chat is hidden on the home page: untick "Home page" under "Hide on" on the Display tab.', 'hupuna-live-chat' );
+		}
+		if ( Display_Rules::url_excluded( '/', (string) $s['exclude_urls'] ) ) {
+			return __( 'A line in "Hide on these addresses" (Display tab) matches the home page: remove it.', 'hupuna-live-chat' );
+		}
+		return '';
+	}
+
+	/**
+	 * After a change that alters the chat tag in pages: clear the page caches so visitors get it at once.
+	 *
+	 * @param bool $changed The change went through.
+	 * @return void
+	 */
+	private static function after_change( $changed ) {
+		if ( $changed ) {
+			Cache::purge_all();
+		}
+	}
+
 
 	/**
 	 * Hide the "not connected" notice for good.

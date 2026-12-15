@@ -16,6 +16,8 @@ function hplc_uninstall_site() {
 	delete_option( 'hplc_settings' );
 	delete_option( 'hplc_connection' );
 	delete_option( 'hplc_content' );
+	delete_option( 'hplc_cache_version' );
+	delete_option( 'hplc_home_check' );
 	wp_clear_scheduled_hook( 'hplc_heartbeat' );
 	global $wpdb;
 	// Flash messages are per-user transients: hplc_flash_<user id>.

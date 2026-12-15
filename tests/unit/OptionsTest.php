@@ -323,12 +323,12 @@ class OptionsTest extends TestCase {
 	}
 
 	/**
-	 * Defaults are safe: enabled but not connected, hidden for admins, no auto-update.
+	 * Defaults are safe: enabled but not connected, shown to admins too, no auto-update.
 	 */
 	public function test_defaults() {
 		$d = Options::get();
 		$this->assertSame( '', $d['site_key'] );
-		$this->assertTrue( $d['hide_for_admins'] );
+		$this->assertFalse( $d['hide_for_admins'] );
 		$this->assertFalse( Options::is_connected() );
 	}
 

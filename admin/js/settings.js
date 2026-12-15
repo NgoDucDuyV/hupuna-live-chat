@@ -950,3 +950,38 @@
 		}
 	} );
 }() );
+
+/**
+ * "Where the chat appears" → "Show on every page": turn the chat on, untick every hidden page type, empty the
+ * hidden addresses and choose computers and phones. Nothing is saved until "Save changes".
+ */
+( function () {
+	'use strict';
+
+	var card = document.querySelector( '[data-hplc-where]' );
+	var btn = card && card.querySelector( '[data-hplc-show-all]' );
+	if ( ! btn ) {
+		return;
+	}
+	btn.addEventListener( 'click', function () {
+		var on = card.querySelector( 'input[name="hplc[enabled]"]' );
+		var device = card.querySelector( 'select[name="hplc[device]"]' );
+		var urls = card.querySelector( 'textarea[name="hplc[exclude_urls]"]' );
+		var note = card.querySelector( '[data-hplc-show-all-note]' );
+		if ( on ) {
+			on.checked = true;
+		}
+		card.querySelectorAll( 'input[name="hplc[hide_on][]"]' ).forEach( function ( box ) {
+			box.checked = false;
+		} );
+		if ( device ) {
+			device.value = 'all';
+		}
+		if ( urls ) {
+			urls.value = '';
+		}
+		if ( note ) {
+			note.hidden = false;
+		}
+	} );
+}() );

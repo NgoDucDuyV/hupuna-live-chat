@@ -57,7 +57,8 @@ class DisplayRulesTest extends TestCase {
 		$this->assertFalse( Display_Rules::should_render( $this->settings( array( 'site_key' => '' ) ), $this->req() ), 'not connected' );
 		$this->assertFalse( Display_Rules::should_render( $this->settings( array( 'api_base' => '' ) ), $this->req() ), 'no address' );
 		$this->assertFalse( Display_Rules::should_render( $this->settings( array( 'enabled' => false ) ), $this->req() ), 'turned off' );
-		$this->assertFalse( Display_Rules::should_render( $this->settings(), $this->req( array( 'is_admin_user' => true ) ) ), 'admin hidden' );
+		$this->assertTrue( Display_Rules::should_render( $this->settings(), $this->req( array( 'is_admin_user' => true ) ) ), 'admin sees it by default' );
+		$this->assertFalse( Display_Rules::should_render( $this->settings( array( 'hide_for_admins' => true ) ), $this->req( array( 'is_admin_user' => true ) ) ), 'admin hidden' );
 		$this->assertTrue( Display_Rules::should_render( $this->settings( array( 'hide_for_admins' => false ) ), $this->req( array( 'is_admin_user' => true ) ) ), 'admin allowed' );
 		$this->assertFalse( Display_Rules::should_render( $this->settings( array( 'hide_on' => array( 'post' ) ) ), $this->req() ), 'page type hidden' );
 		$this->assertTrue( Display_Rules::should_render( $this->settings( array( 'hide_on' => array( 'checkout' ) ) ), $this->req() ), 'other type hidden' );

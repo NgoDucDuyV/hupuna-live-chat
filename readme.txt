@@ -4,7 +4,7 @@ Tags: live chat, chatbot, ai chat, woocommerce, customer support
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,9 @@ Its settings and keys are removed from this website (on every site of a multisit
 3. Display rules.
 
 == Changelog ==
+
+= 1.1.0 =
+* New version number so the update is easy to recognise; same features as 1.0.0.
 
 = 1.0.0 =
 * Connect with a connect code or a pasted site key; "Change connection" switches code, key or Care address without disconnecting first. The Care address starts as https://care.hpntech.net.

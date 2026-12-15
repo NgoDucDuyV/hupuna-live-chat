@@ -100,7 +100,7 @@ class Options {
 			'api_base'               => defined( 'HPLC_DEFAULT_API_BASE' ) ? (string) HPLC_DEFAULT_API_BASE : '',
 			'site_key'               => '',
 			'enabled'                => true,
-			'hide_for_admins'        => true,
+			'hide_for_admins'        => false,
 			'hide_on'                => array(),
 			'exclude_urls'           => '',
 			'device'                 => 'all',

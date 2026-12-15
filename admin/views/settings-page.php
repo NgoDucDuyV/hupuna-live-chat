@@ -115,8 +115,38 @@ $hplc_connect_forms = function ( $change ) use ( $s, $hplc_post ) {
 	<?php
 };
 ?>
+<?php
+if ( ! $hplc_connected ) {
+	$hplc_pill = array( 'off', __( 'Not connected', 'hupuna-live-chat' ) );
+} elseif ( empty( $s['enabled'] ) ) {
+	$hplc_pill = array( 'warn', __( 'Connected, chat turned off', 'hupuna-live-chat' ) );
+} else {
+	$hplc_pill = array( 'ok', __( 'Connected, chat shown', 'hupuna-live-chat' ) );
+}
+?>
 <div class="wrap hplc-wrap">
-	<h1><?php esc_html_e( 'Hupuna Live Chat', 'hupuna-live-chat' ); ?></h1>
+	<div class="hplc-head">
+		<div class="hplc-head__title">
+			<span class="hplc-head__logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg></span>
+			<div>
+				<h1><?php esc_html_e( 'Hupuna Live Chat', 'hupuna-live-chat' ); ?></h1>
+				<p class="hplc-head__sub">
+					<?php
+					/* translators: %s: plugin version. */
+					echo esc_html( sprintf( __( 'Version %s. Chat bubble with an AI assistant; your staff answer from Hupuna Care.', 'hupuna-live-chat' ), HPLC_VERSION ) );
+					?>
+				</p>
+			</div>
+		</div>
+		<div class="hplc-head__aside">
+			<span class="hplc-pill is-<?php echo esc_attr( $hplc_pill[0] ); ?>"><?php echo esc_html( $hplc_pill[1] ); ?></span>
+			<a class="button" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View website', 'hupuna-live-chat' ); ?></a>
+			<?php if ( $hplc_connected && '' !== (string) $s['api_base'] ) : ?>
+				<a class="button" href="<?php echo esc_url( $s['api_base'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open Hupuna Care', 'hupuna-live-chat' ); ?></a>
+			<?php endif; ?>
+		</div>
+	</div>
+	<hr class="wp-header-end">
 
 	<?php if ( $flash ) : ?>
 		<div class="notice <?php echo $flash['ok'] ? 'notice-success' : 'notice-error'; ?> is-dismissible"><p><?php echo esc_html( $flash['message'] ); ?></p></div>
@@ -130,6 +160,7 @@ $hplc_connect_forms = function ( $change ) use ( $s, $hplc_post ) {
 
 	<?php if ( 'connect' === $tab ) : ?>
 
+		<div class="hplc-cols hplc-cols--connect">
 		<?php if ( $hplc_connected ) : ?>
 			<div class="hplc-card">
 				<h2><span class="hplc-dot hplc-dot--ok" aria-hidden="true"></span><?php esc_html_e( 'Connected', 'hupuna-live-chat' ); ?></h2>
@@ -182,6 +213,8 @@ $hplc_connect_forms = function ( $change ) use ( $s, $hplc_post ) {
 				<?php $hplc_connect_forms( false ); ?>
 			</div>
 		<?php endif; ?>
+		<?php include HPLC_DIR . 'admin/views/visibility-card.php'; ?>
+		</div>
 
 	<?php elseif ( 'display' === $tab ) : ?>
 
@@ -549,6 +582,7 @@ $hplc_connect_forms = function ( $change ) use ( $s, $hplc_post ) {
 				</div>
 			</div>
 
+			<div class="hplc-cols">
 			<div class="hplc-card">
 				<h2><?php esc_html_e( 'Opening the chat and invitation', 'hupuna-live-chat' ); ?></h2>
 				<table class="form-table" role="presentation">
@@ -608,14 +642,21 @@ $hplc_connect_forms = function ( $change ) use ( $s, $hplc_post ) {
 				</table>
 			</div>
 
-			<div class="hplc-card">
-				<h2><?php esc_html_e( 'Where the chat appears', 'hupuna-live-chat' ); ?></h2>
+			<div class="hplc-card" id="hplc-where" data-hplc-where>
+				<div class="hplc-card__head">
+					<div>
+						<h2><?php esc_html_e( 'Where the chat appears', 'hupuna-live-chat' ); ?></h2>
+						<p class="description"><?php esc_html_e( 'By default the chat is on every page of the website, on computers and phones.', 'hupuna-live-chat' ); ?></p>
+					</div>
+					<button type="button" class="button" data-hplc-show-all><?php esc_html_e( 'Show on every page', 'hupuna-live-chat' ); ?></button>
+				</div>
+				<p class="hplc-where__note" data-hplc-show-all-note hidden><?php esc_html_e( 'Every page and every device selected. Click "Save changes" to apply.', 'hupuna-live-chat' ); ?></p>
 				<table class="form-table" role="presentation">
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Show the chat', 'hupuna-live-chat' ); ?></th>
 						<td>
 							<label><input type="checkbox" name="hplc[enabled]" value="1" <?php checked( $s['enabled'] ); ?>> <?php esc_html_e( 'Show the chat bubble on the website', 'hupuna-live-chat' ); ?></label><br>
-							<label><input type="checkbox" name="hplc[hide_for_admins]" value="1" <?php checked( $s['hide_for_admins'] ); ?>> <?php esc_html_e( 'Hide it for administrators (so your own visits do not open conversations)', 'hupuna-live-chat' ); ?></label>
+							<label><input type="checkbox" name="hplc[hide_for_admins]" value="1" <?php checked( $s['hide_for_admins'] ); ?>> <?php esc_html_e( 'Hide it while I am logged in as an administrator (I will not see the chat myself)', 'hupuna-live-chat' ); ?></label>
 						</td>
 					</tr>
 					<tr>
@@ -660,6 +701,7 @@ $hplc_connect_forms = function ( $change ) use ( $s, $hplc_post ) {
 						</td>
 					</tr>
 				</table>
+			</div>
 			</div>
 
 			<div class="hplc-savebar"><?php submit_button( __( 'Save changes', 'hupuna-live-chat' ), 'primary', 'submit', false ); ?></div>

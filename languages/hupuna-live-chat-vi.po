@@ -16,6 +16,9 @@ msgstr "%1$s: cách mép %2$s px, cách đáy %3$s px"
 msgid "%s characters"
 msgstr "%s ký tự"
 
+msgid "%s. Cleared by the plugin after every change; pages saved before that may still lack the chat until cleared."
+msgstr "%s. Plugin tự xoá sau mỗi lần thay đổi; trang lưu từ trước đó có thể vẫn thiếu khung chat cho tới khi được xoá."
+
 msgid "%s: only .md and .txt files are accepted."
 msgstr "%s: chỉ nhận file .md và .txt."
 
@@ -34,6 +37,9 @@ msgstr "(chưa đặt)"
 msgid "0 = automatic, above almost everything. Enter a number (at least 1000) only when a theme popup or cookie bar must appear above the chat: a number lower than that popup's z-index."
 msgstr "0 = tự động, nằm trên gần như mọi thứ. Chỉ nhập số (từ 1000) khi cần popup hoặc thanh cookie của giao diện nổi trên khung chat: nhập số nhỏ hơn z-index của popup đó."
 
+msgid "A line in \"Hide on these addresses\" (Display tab) matches the home page: remove it."
+msgstr "Một dòng trong \"Ẩn ở các địa chỉ này\" (tab Hiển thị) trùng trang chủ: hãy xoá dòng đó."
+
 msgid "A short message next to the chat button, up to %d characters. Clicking it opens the chat; the visitor can close it, and it stays hidden until they come back in a new browser tab. Empty: no bubble."
 msgstr "Câu ngắn hiện cạnh nút chat, tối đa %d ký tự. Bấm vào sẽ mở chat; khách có thể tắt, và nó ẩn tới khi khách mở trang ở tab mới. Để trống: không hiện."
 
@@ -48,6 +54,9 @@ msgstr "Thêm file"
 
 msgid "Add the Hupuna live chat to your website: an AI assistant answers visitors 24/7 and your team takes over from the Hupuna Care inbox."
 msgstr "Gắn khung chat Hupuna vào website: trợ lý AI trả lời khách 24/7, đội ngũ của bạn tiếp nhận từ hộp thư Hupuna Care."
+
+msgid "Administrators"
+msgstr "Quản trị viên"
 
 msgid "Advanced"
 msgstr "Nâng cao"
@@ -94,6 +103,9 @@ msgstr "Hình dạng và viền nút"
 msgid "Button size"
 msgstr "Cỡ nút chat"
 
+msgid "By default the chat is on every page of the website, on computers and phones."
+msgstr "Mặc định khung chat hiện trên mọi trang của website, cả máy tính và điện thoại."
+
 msgid "Cannot connect? Paste the site key instead"
 msgstr "Không kết nối được? Dán khóa website thay thế"
 
@@ -102,6 +114,9 @@ msgstr "Đổi kết nối (mã mới, khóa website hoặc địa chỉ Care)"
 
 msgid "Change image"
 msgstr "Đổi ảnh"
+
+msgid "Chat"
+msgstr "Khung chat"
 
 msgid "Chat button"
 msgstr "Nút chat"
@@ -148,8 +163,17 @@ msgstr "Kiểu khung chat"
 msgid "Chat with us"
 msgstr "Chat với chúng tôi"
 
+msgid "Check"
+msgstr "Xem lại"
+
 msgid "Check connection"
 msgstr "Kiểm tra kết nối"
+
+msgid "Check the home page"
+msgstr "Kiểm tra trang chủ"
+
+msgid "Checked %s."
+msgstr "Kiểm tra lúc %s."
 
 msgid "Choose a photo for staff replies"
 msgstr "Chọn ảnh hiển thị khi nhân viên trả lời"
@@ -162,6 +186,12 @@ msgstr "Chọn ảnh"
 
 msgid "Circle"
 msgstr "Tròn"
+
+msgid "Clear caches and check again"
+msgstr "Xoá bộ nhớ đệm và kiểm tra lại"
+
+msgid "Cleared: %s."
+msgstr "Đã xoá: %s."
 
 msgid "Colours"
 msgstr "Màu sắc"
@@ -204,6 +234,12 @@ msgstr "Đã kết nối"
 
 msgid "Connected by"
 msgstr "Cách kết nối"
+
+msgid "Connected, chat shown"
+msgstr "Đã kết nối, khung chat đang hiện"
+
+msgid "Connected, chat turned off"
+msgstr "Đã kết nối, khung chat đang tắt"
 
 msgid "Connected. The chat is now live on your website."
 msgstr "Đã kết nối. Khung chat đã hiện trên website của bạn."
@@ -277,6 +313,15 @@ msgstr "Để trống: dùng màu chính."
 msgid "Enter the Hupuna Care address first."
 msgstr "Hãy nhập địa chỉ Hupuna Care trước."
 
+msgid "Every page"
+msgstr "Mọi trang"
+
+msgid "Every page and every device selected. Click \"Save changes\" to apply."
+msgstr "Đã chọn hiện trên mọi trang, mọi thiết bị. Bấm \"Lưu thay đổi\" để áp dụng."
+
+msgid "Every page except: %s"
+msgstr "Mọi trang, trừ: %s"
+
 msgid "Every website can have its own texts and its own knowledge for the assistant. Leave a field empty to use the setting in Hupuna Care."
 msgstr "Mỗi website có thể có chữ hiển thị và kiến thức riêng cho trợ lý. Để trống ô nào thì dùng cài đặt ở Hupuna Care cho ô đó."
 
@@ -319,8 +364,14 @@ msgstr "Lời chào"
 msgid "Height"
 msgstr "Cao"
 
+msgid "Hidden while you are logged in, so you will not see it yourself. Open the website in a private window to see it as a visitor."
+msgstr "Đang ẩn khi bạn đăng nhập quản trị nên bạn sẽ không thấy khung chat. Mở website trong cửa sổ ẩn danh để xem như khách."
+
 msgid "Hide it for administrators (so your own visits do not open conversations)"
 msgstr "Ẩn với quản trị viên (để bạn vào xem web không tạo hội thoại)"
+
+msgid "Hide it while I am logged in as an administrator (I will not see the chat myself)"
+msgstr "Ẩn khi tôi đăng nhập quản trị (khi đó tôi sẽ không thấy khung chat)"
 
 msgid "Hide on"
 msgstr "Ẩn ở"
@@ -333,6 +384,12 @@ msgstr "Ẩn nút chat tròn"
 
 msgid "Home page"
 msgstr "Trang chủ"
+
+msgid "Home page check"
+msgstr "Kiểm tra trang chủ"
+
+msgid "Hupuna Care"
+msgstr "Hupuna Care"
 
 msgid "Hupuna Care address"
 msgstr "Địa chỉ Hupuna Care"
@@ -421,6 +478,12 @@ msgstr "Cuộc chat mới"
 msgid "No"
 msgstr "Không"
 
+msgid "No cache plugin found. A cache at the host or Cloudflare may still keep old pages: check the home page below."
+msgstr "Không thấy plugin bộ nhớ đệm. Hosting hoặc Cloudflare vẫn có thể giữ trang cũ: hãy kiểm tra trang chủ bên dưới."
+
+msgid "No cache plugin was found on this website."
+msgstr "Website không có plugin bộ nhớ đệm nào."
+
 msgid "No file yet. Add product notes, FAQs or a skill written in Markdown."
 msgstr "Chưa có file. Thêm ghi chú sản phẩm, câu hỏi thường gặp hoặc skill viết bằng Markdown."
 
@@ -433,8 +496,26 @@ msgstr "Không, chỉ mở khi khách bấm"
 msgid "None"
 msgstr "Không"
 
+msgid "Not checked yet. The check loads the home page like a visitor and looks for the chat."
+msgstr "Chưa kiểm tra. Plugin sẽ tải trang chủ như một khách truy cập và tìm khung chat."
+
+msgid "Not connected"
+msgstr "Chưa kết nối"
+
 msgid "Not connected yet."
 msgstr "Chưa kết nối."
+
+msgid "Not connected: the chat is not shown until you connect."
+msgstr "Chưa kết nối: khung chat chưa hiện cho tới khi kết nối."
+
+msgid "OK"
+msgstr "Ổn"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "On"
+msgstr "Đang bật"
 
 msgid "On WooCommerce product pages, tell the assistant which product the visitor is looking at (name, price, link)"
 msgstr "Ở trang sản phẩm WooCommerce, cho trợ lý biết khách đang xem sản phẩm nào (tên, giá, liên kết)"
@@ -469,6 +550,9 @@ msgstr "Mỗi vòng sáng cách"
 msgid "Only for themes with their own chat button or menu item: visitors then open the chat with the shortcode, the #hupuna-chat link below, or by itself as set above. The invitation bubble is hidden too."
 msgstr "Chỉ dùng khi giao diện đã có nút hoặc mục menu chat riêng: khách mở chat bằng shortcode, liên kết #hupuna-chat bên dưới, hoặc tự mở như cài ở trên. Bong bóng lời mời cũng ẩn theo."
 
+msgid "Open Hupuna Care"
+msgstr "Mở Hupuna Care"
+
 msgid "Open Hupuna Live Chat settings"
 msgstr "Mở cài đặt Hupuna Live Chat"
 
@@ -484,6 +568,9 @@ msgstr "Tự mở khung chat"
 msgid "Open the chat from your own button or menu"
 msgstr "Mở khung chat từ nút hoặc menu của bạn"
 
+msgid "Open the home page"
+msgstr "Mở trang chủ"
+
 msgid "Opening the chat and invitation"
 msgstr "Tự mở chat và lời mời"
 
@@ -495,6 +582,9 @@ msgstr "Không bắt buộc. Có hiệu lực ngay sau khi lưu, kể cả khi w
 
 msgid "Or paste a site key"
 msgstr "Hoặc dán khóa website"
+
+msgid "Page caches"
+msgstr "Bộ nhớ đệm trang"
 
 msgid "Pages"
 msgstr "Trang"
@@ -568,6 +658,9 @@ msgstr "Đổi kích thước khung chat"
 msgid "Right"
 msgstr "Bên phải"
 
+msgid "Round button hidden: visitors open the chat from your own button or link."
+msgstr "Nút chat tròn đang ẩn: khách mở chat bằng nút hoặc liên kết riêng của bạn."
+
 msgid "Round the window corners: drag, or use the arrow keys"
 msgstr "Bo góc khung chat: kéo, hoặc dùng phím mũi tên"
 
@@ -613,6 +706,9 @@ msgstr "Mã ngắn:"
 msgid "Show after"
 msgstr "Hiện sau"
 
+msgid "Show on every page"
+msgstr "Hiện trên mọi trang"
+
 msgid "Show the chat"
 msgstr "Hiện khung chat"
 
@@ -625,11 +721,20 @@ msgstr "Xem khung chat khi mở"
 msgid "Shown"
 msgstr "Đang hiện"
 
+msgid "Shown %d s after the page opens"
+msgstr "Hiện sau %d giây kể từ lúc mở trang"
+
+msgid "Shown as soon as the page opens"
+msgstr "Hiện ngay khi mở trang"
+
 msgid "Shown at the top of the chat window and next to assistant replies. Square image, at least 128 px. Leave empty to use the image set in Hupuna Care."
 msgstr "Hiện ở đầu khung chat và cạnh tin trả lời của trợ lý. Ảnh vuông, tối thiểu 128 px. Để trống thì dùng ảnh cài ở Hupuna Care."
 
 msgid "Shown at the top of the chat window, for example: Carton boxes Ha Noi"
 msgstr "Hiện ở đầu khung chat, ví dụ: Thùng carton Hà Nội"
+
+msgid "Shown to you too while logged in"
+msgstr "Bạn cũng thấy khi đang đăng nhập"
 
 msgid "Site key"
 msgstr "Khóa website"
@@ -688,8 +793,14 @@ msgstr "Địa chỉ Hupuna Care phải là địa chỉ https:// hợp lệ."
 msgid "The chat does not appear on your website until you connect it to Hupuna Care."
 msgstr "Khung chat chưa hiện trên website cho tới khi bạn kết nối với Hupuna Care."
 
+msgid "The chat is hidden on the home page: untick \"Home page\" under \"Hide on\" on the Display tab."
+msgstr "Khung chat đang ẩn ở trang chủ: bỏ chọn \"Trang chủ\" ở mục \"Ẩn ở\" trong tab Hiển thị."
+
 msgid "The chat is shown on your website according to your display rules."
 msgstr "Khung chat đang hiện trên website theo quy tắc hiển thị của bạn."
+
+msgid "The chat is turned off: switch on \"Show the chat bubble on the website\" on the Display tab."
+msgstr "Khung chat đang tắt: bật \"Hiện nút chat trên website\" ở tab Hiển thị."
 
 msgid "The chat window opens on its own on every page load (also after a refresh), counted from when the chat button appears. Closing it only closes it on that page. To leave visitors who closed it alone for a while, enter the hours (24 = one day). On phones the window covers the whole screen, so opening it there by itself can annoy visitors."
 msgstr "Khung chat tự mở ở mỗi lần tải trang (kể cả khi bấm F5), tính từ lúc nút chat hiện ra. Khách bấm đóng thì chỉ đóng ở trang đó. 0 giờ = luôn mở lại; muốn để yên khách đã đóng một thời gian thì nhập số giờ (24 = một ngày). Trên điện thoại khung chat phủ kín màn hình nên tự mở dễ làm khách khó chịu."
@@ -706,8 +817,14 @@ msgstr "Ảnh mặc định cho mọi nhân viên: hiện cạnh tin nhân viên
 msgid "The first message the visitor sees. It is also saved in the conversation, so your staff see the same words."
 msgstr "Tin đầu tiên khách thấy. Lời chào cũng được lưu vào hội thoại để nhân viên thấy đúng câu khách đã đọc."
 
+msgid "The home page carries the chat: visitors see the chat button."
+msgstr "Trang chủ đã có khung chat: khách thấy nút chat."
+
 msgid "The knowledge is limited to %d characters in total (or 5 files): the part over the limit was not kept."
 msgstr "Kiến thức giới hạn %d ký tự (hoặc 5 file): phần vượt quá không được lưu."
+
+msgid "The plugin is on, but the home page has no chat tag. The theme may not call wp_footer(), or an optimisation plugin removes the script. Switch optimisation plugins off for a moment and check again, or contact Hupuna support."
+msgstr "Plugin đang bật nhưng trang chủ không có mã khung chat. Giao diện có thể thiếu wp_footer(), hoặc một plugin tối ưu đang gỡ script. Tạm tắt các plugin tối ưu rồi kiểm tra lại, hoặc liên hệ hỗ trợ Hupuna."
 
 msgid "The plugin sends it again automatically."
 msgstr "Plugin sẽ tự gửi lại."
@@ -718,6 +835,9 @@ msgstr "Nút chat tròn hiển thị"
 msgid "The same code can connect several websites until it expires; each website appears in Hupuna Care on its own."
 msgstr "Một mã kết nối được nhiều website cho tới khi hết hạn; mỗi website hiện riêng trong Hupuna Care."
 
+msgid "The server could not load its own home page (%s). Open the home page in a private window to look yourself; some hosts block a website from loading itself."
+msgstr "Máy chủ không tải được trang chủ của chính nó (%s). Hãy mở trang chủ trong cửa sổ ẩn danh để tự xem; một số hosting chặn website tự tải trang của mình."
+
 msgid "The site is connected but the chat is hidden on every page."
 msgstr "Website đã kết nối nhưng khung chat đang ẩn ở mọi trang."
 
@@ -726,6 +846,9 @@ msgstr "Khóa website có dạng hpk_ và 24 ký tự."
 
 msgid "The site secret is no longer valid (the key was rotated in Hupuna Care). Open \"Change connection\" on the Connection tab and connect with a new code."
 msgstr "Mã bí mật của website đã hết hiệu lực (khóa vừa được đổi trong Hupuna Care). Mở \"Đổi kết nối\" ở tab Kết nối và kết nối bằng mã mới."
+
+msgid "The website is not connected to Hupuna Care yet: connect it with a connect code on the Connection tab."
+msgstr "Website chưa kết nối Hupuna Care: hãy kết nối bằng mã kết nối ở tab Kết nối."
 
 msgid "This website address is not in the allowed domains of the site in Hupuna Care. Add it there, then check again."
 msgstr "Địa chỉ website này chưa có trong danh sách tên miền được phép ở Hupuna Care. Thêm vào đó rồi kiểm tra lại."
@@ -747,6 +870,9 @@ msgstr "Thử quá nhiều lần. Đợi vài phút rồi thử lại."
 
 msgid "Turned off (Display tab)"
 msgstr "Đang tắt (tab Hiển thị)"
+
+msgid "Turned off on the Display tab."
+msgstr "Đang tắt ở tab Hiển thị."
 
 msgid "Type a message…"
 msgstr "Nhập tin nhắn…"
@@ -787,8 +913,17 @@ msgstr "Dùng cách này khi hosting chặn yêu cầu gửi ra ngoài. Khung ch
 msgid "Version"
 msgstr "Phiên bản"
 
+msgid "Version %s. Chat bubble with an AI assistant; your staff answer from Hupuna Care."
+msgstr "Phiên bản %s. Khung chat có trợ lý AI; nhân viên trả lời từ Hupuna Care."
+
 msgid "View"
 msgstr "Xem"
+
+msgid "View website"
+msgstr "Xem website"
+
+msgid "Visitors get an old saved copy of the home page%s, made before the chat was added. Click \"Clear caches and check again\". If the website is behind Cloudflare and the chat is still missing, purge the cache in Cloudflare (Caching, Configuration, Purge Everything), or wait until the saved copy expires."
+msgstr "Khách đang nhận bản trang chủ đã lưu từ trước khi có khung chat%s. Bấm \"Xoá bộ nhớ đệm và kiểm tra lại\". Nếu website chạy qua Cloudflare mà vẫn chưa thấy chat, vào Cloudflare xoá bộ nhớ đệm (Caching, Configuration, Purge Everything), hoặc chờ bản lưu hết hạn."
 
 msgid "Wait before the bubble appears (0 = at once)."
 msgstr "Chờ bao lâu rồi mới hiện nút chat (0 = hiện ngay)."
@@ -801,6 +936,9 @@ msgstr "Website trong Hupuna Care"
 
 msgid "What the assistant should know only on this website: what it sells, delivery area, policies, how to talk to visitors. The price list and the rules in Hupuna Care still apply; when they disagree, Hupuna Care wins."
 msgstr "Những gì trợ lý cần biết riêng cho website này: bán gì, giao ở đâu, chính sách, cách xưng hô với khách. Bảng giá và quy tắc ở Hupuna Care vẫn áp dụng; nếu mâu thuẫn thì theo Hupuna Care."
+
+msgid "What visitors get right now. Settings are changed on the Display tab."
+msgstr "Những gì khách đang thấy lúc này. Thay đổi cài đặt ở tab Hiển thị."
 
 msgid "When opened, the chat window appears on the button's side, covers it and reaches down to the bottom of the screen; on short screens it shrinks to fit. Phones always use the full screen."
 msgstr "Khi mở, khung chat hiện ở cùng bên với nút, trùm lên nút và kéo xuống sát đáy màn hình; màn hình thấp thì tự thu nhỏ cho vừa. Điện thoại luôn hiện toàn màn hình."
@@ -856,6 +994,9 @@ msgstr "sau"
 msgid "degrees"
 msgstr "độ"
 
+msgid "hidden addresses: %d"
+msgstr "%d địa chỉ ẩn"
+
 msgid "hours"
 msgstr "giờ"
 
@@ -867,6 +1008,9 @@ msgstr "chưa kết nối"
 
 msgid "or give any element the CSS class"
 msgstr "hoặc gắn cho phần tử bất kỳ lớp CSS"
+
+msgid "saved %s ago"
+msgstr "lưu từ %s trước"
 
 msgid "sec"
 msgstr "giây"

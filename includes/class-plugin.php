@@ -23,6 +23,7 @@ class Plugin {
 		add_action( 'init', array( __CLASS__, 'load_textdomain' ) );
 		Embed::init();
 		Compat::init();
+		Cache::init();
 		Heartbeat::init();
 		Shortcode::init();
 		Site_Health::init();

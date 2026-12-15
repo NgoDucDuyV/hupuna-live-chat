@@ -3,7 +3,7 @@
  * Plugin Name:       Hupuna Live Chat
  * Plugin URI:        https://github.com/NgoDucDuyV/hupuna-live-chat
  * Description:       Add the Hupuna live chat to your website: an AI assistant answers visitors 24/7 and your team takes over from the Hupuna Care inbox.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Hupuna
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HPLC_VERSION', '1.0.0' );
+define( 'HPLC_VERSION', '1.1.0' );
 define( 'HPLC_FILE', __FILE__ );
 define( 'HPLC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HPLC_URL', plugin_dir_url( __FILE__ ) );
@@ -31,6 +31,7 @@ require_once HPLC_DIR . 'includes/class-display-rules.php';
 require_once HPLC_DIR . 'includes/class-context.php';
 require_once HPLC_DIR . 'includes/class-embed.php';
 require_once HPLC_DIR . 'includes/class-compat.php';
+require_once HPLC_DIR . 'includes/class-cache.php';
 require_once HPLC_DIR . 'includes/class-heartbeat.php';
 require_once HPLC_DIR . 'includes/class-shortcode.php';
 require_once HPLC_DIR . 'includes/class-site-health.php';
