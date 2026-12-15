@@ -8,7 +8,7 @@
 require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 
 define( 'ABSPATH', __DIR__ . '/' );
-define( 'HPLC_VERSION', '1.1.0' );
+define( 'HPLC_VERSION', '1.2.0' );
 define( 'HPLC_FILE', dirname( __DIR__ ) . '/hupuna-live-chat.php' );
 define( 'HPLC_DIR', dirname( __DIR__ ) . '/' );
 define( 'HPLC_URL', 'https://wp.example.com/wp-content/plugins/hupuna-live-chat/' );

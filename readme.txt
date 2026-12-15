@@ -4,7 +4,7 @@ Tags: live chat, chatbot, ai chat, woocommerce, customer support
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,13 @@ Its settings and keys are removed from this website (on every site of a multisit
 3. Display rules.
 
 == Changelog ==
+
+= 1.2.0 =
+* The chat now shows on every page right after connecting: page caches are cleared automatically after connecting, saving, disconnecting and updating the plugin (LiteSpeed, WP Rocket, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround, Autoptimize, Breeze, Cache Enabler, Hummingbird, Nginx Helper, Cloudflare plugin).
+* "Check the home page" button: tells whether the chat shows on the home page, and if not, whether a page cache or a setting is the cause. "Clear page cache" button.
+* "Chat on the website" card lists every display condition with its state.
+* "Show on every page" button on the Display tab. The chat is no longer hidden from logged-in administrators by default.
+* Full-width settings page with connection status and shortcuts in the header.
 
 = 1.1.0 =
 * New version number so the update is easy to recognise; same features as 1.0.0.
